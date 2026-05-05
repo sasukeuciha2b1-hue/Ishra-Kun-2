@@ -1,0 +1,3107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ishra Kun's Tutorials – YouTube Creator, Freelancer, AI Tools, Video Editing & Graphics Design" />
+  <meta name="keywords" content="Ishra Kun, YouTube tutorials, video editing, CapCut, AI tools, graphics design, freelancer" />
+  <meta name="author" content="Ishra Kun" />
+  <meta name="p:domain_verify" content="6be6142f2cfd2bd54e9eab90e2e0b8e7"/>
+  <title>Ishra Kun's Tutorials | Learn • Create • Grow</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===========================
+       CSS VARIABLES & RESET
+    =========================== */
+    :root {
+      --bg-primary: #050510;
+      --bg-secondary: #0a0a1f;
+      --bg-card: #0d0d25;
+      --bg-glass: rgba(13, 13, 37, 0.7);
+      --cyan: #00f5ff;
+      --violet: #9b59ff;
+      --pink: #ff2d9f;
+      --gold: #ffd700;
+      --text-primary: #e8e8ff;
+      --text-muted: #8888aa;
+      --border-glow: rgba(0, 245, 255, 0.3);
+      --shadow-cyan: 0 0 20px rgba(0, 245, 255, 0.4);
+      --shadow-violet: 0 0 20px rgba(155, 89, 255, 0.4);
+      --font-display: 'Orbitron', monospace;
+      --font-body: 'Rajdhani', sans-serif;
+      --font-jp: 'Noto Sans JP', sans-serif;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--violet); border-radius: 4px; }
+
+    /* ===========================
+       BACKGROUND PARTICLES
+    =========================== */
+    #bg-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===========================
+       UTILITY CLASSES
+    =========================== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; position: relative; z-index: 1; }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 60px;
+      font-family: var(--font-jp);
+    }
+    .section-sub span { color: var(--cyan); }
+
+    .glow-line {
+      width: 80px; height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      margin: 0 auto 20px;
+      border-radius: 2px;
+      box-shadow: var(--shadow-cyan);
+    }
+
+    /* Glass card */
+    .glass-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius);
+      backdrop-filter: blur(16px);
+      transition: all var(--transition);
+    }
+    .glass-card:hover {
+      border-color: var(--cyan);
+      box-shadow: var(--shadow-cyan), inset 0 0 30px rgba(0, 245, 255, 0.03);
+      transform: translateY(-4px);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #000;
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 40px rgba(0, 245, 255, 0.6), 0 0 80px rgba(155, 89, 255, 0.3);
+      transform: translateY(-2px) scale(1.03);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--cyan);
+      border: 1.5px solid var(--cyan);
+      box-shadow: 0 0 10px rgba(0, 245, 255, 0.2);
+    }
+    .btn-outline:hover {
+      background: rgba(0, 245, 255, 0.1);
+      box-shadow: var(--shadow-cyan);
+      transform: translateY(-2px);
+    }
+    .btn-violet {
+      background: linear-gradient(135deg, var(--violet), var(--pink));
+      color: #fff;
+      box-shadow: 0 0 20px rgba(155, 89, 255, 0.3);
+    }
+    .btn-violet:hover {
+      box-shadow: 0 0 40px rgba(155, 89, 255, 0.6);
+      transform: translateY(-2px) scale(1.03);
+    }
+
+    /* Tags */
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      background: rgba(0, 245, 255, 0.1);
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      border-radius: 20px;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      font-family: var(--font-display);
+      letter-spacing: 0.5px;
+    }
+    .tag.violet {
+      background: rgba(155, 89, 255, 0.1);
+      border-color: rgba(155, 89, 255, 0.3);
+      color: var(--violet);
+    }
+    .tag.pink {
+      background: rgba(255, 45, 159, 0.1);
+      border-color: rgba(255, 45, 159, 0.3);
+      color: var(--pink);
+    }
+
+    /* ===========================
+       NAVBAR
+    =========================== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 16px 0;
+      transition: all var(--transition);
+    }
+    #navbar.scrolled {
+      background: rgba(5, 5, 16, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0, 245, 255, 0.15);
+      padding: 10px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: 1rem;
+      color: #000;
+      box-shadow: var(--shadow-cyan);
+      flex-shrink: 0;
+    }
+    .logo-text {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+    .logo-text span { display: block; font-size: 0.6rem; color: var(--cyan); letter-spacing: 2px; font-weight: 400; }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 4px;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 6px 14px;
+      border-radius: 6px;
+      transition: all var(--transition);
+      letter-spacing: 0.5px;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--cyan);
+      background: rgba(0, 245, 255, 0.08);
+    }
+
+    .nav-socials { display: flex; gap: 10px; align-items: center; }
+    .nav-social-icon {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all var(--transition);
+      font-size: 1rem;
+    }
+    .nav-social-icon:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: var(--shadow-cyan); transform: translateY(-2px); }
+    .nav-social-icon.yt:hover { border-color: #ff0000; color: #ff0000; box-shadow: 0 0 15px rgba(255,0,0,0.4); }
+    .nav-social-icon.fb:hover { border-color: #1877f2; color: #1877f2; box-shadow: 0 0 15px rgba(24,119,242,0.4); }
+    .nav-social-icon.ig:hover { border-color: #e1306c; color: #e1306c; box-shadow: 0 0 15px rgba(225,48,108,0.4); }
+    .nav-social-icon.pt:hover { border-color: #e60023; color: #e60023; box-shadow: 0 0 15px rgba(230,0,35,0.4); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--cyan);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(5, 5, 16, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all var(--transition);
+      letter-spacing: 2px;
+    }
+    .mobile-menu a:hover { color: var(--cyan); text-shadow: var(--shadow-cyan); }
+    .mobile-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 2rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color var(--transition);
+    }
+    .mobile-close:hover { color: var(--cyan); }
+
+    /* ===========================
+       HERO
+    =========================== */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 245, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 255, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+      padding-top: 100px;
+    }
+
+    .hero-text { z-index: 2; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 245, 255, 0.08);
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      border-radius: 30px;
+      padding: 6px 16px;
+      margin-bottom: 24px;
+      font-size: 0.78rem;
+      color: var(--cyan);
+      font-family: var(--font-display);
+      letter-spacing: 1px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .hero-jp {
+      font-family: var(--font-jp);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      letter-spacing: 3px;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fff 0%, var(--cyan) 50%, var(--violet) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-display);
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      font-weight: 400;
+      color: var(--cyan);
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 36px;
+      max-width: 460px;
+      line-height: 1.8;
+    }
+
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-item { text-align: left; }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 1px; }
+
+    /* Anime character card */
+    .hero-avatar-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 340px; height: 340px;
+    }
+
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      background: linear-gradient(135deg, var(--cyan), var(--violet), var(--pink)) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+      animation: spin 8s linear infinite;
+    }
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -28px;
+      border-radius: 50%;
+      border: 1px dashed rgba(0, 245, 255, 0.2);
+      animation: spin 15s linear infinite reverse;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bg-card), #16163a);
+      border: 2px solid rgba(0, 245, 255, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-cyan), inset 0 0 60px rgba(0, 245, 255, 0.05);
+    }
+
+    /* SVG Anime Character */
+    .anime-char {
+      width: 260px;
+      height: 260px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* Floating badges around avatar */
+    .float-badge {
+      position: absolute;
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glow);
+      border-radius: 10px;
+      padding: 8px 14px;
+      backdrop-filter: blur(10px);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-weight: 600;
+      animation: float 3s ease-in-out infinite;
+      white-space: nowrap;
+    }
+    .float-badge:nth-child(2) { top: 20px; right: -30px; animation-delay: 0.5s; }
+    .float-badge:nth-child(3) { bottom: 60px; right: -50px; animation-delay: 1s; }
+    .float-badge:nth-child(4) { bottom: 20px; left: -20px; animation-delay: 1.5s; }
+    .float-badge .icon { font-size: 1.1rem; }
+
+    /* ===========================
+       ABOUT
+    =========================== */
+    #about { background: linear-gradient(180deg, transparent, rgba(10, 10, 31, 0.8), transparent); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    /* Profile card */
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .profile-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 100px;
+      background: linear-gradient(135deg, rgba(0,245,255,0.15), rgba(155,89,255,0.15));
+    }
+    .profile-avatar-wrap {
+      position: relative;
+      z-index: 1;
+      width: 120px; height: 120px;
+      margin: 0 auto 16px;
+    }
+    .profile-avatar {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 3px solid var(--cyan);
+      box-shadow: var(--shadow-cyan);
+      background: linear-gradient(135deg, #1a1a40, #2a1a4a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .profile-online {
+      position: absolute;
+      bottom: 4px; right: 4px;
+      width: 18px; height: 18px;
+      background: #00ff88;
+      border-radius: 50%;
+      border: 3px solid var(--bg-card);
+      box-shadow: 0 0 8px #00ff88;
+    }
+    .profile-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .profile-role {
+      color: var(--cyan);
+      font-size: 0.85rem;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+    .profile-badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 20px; }
+    .profile-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .pstat {
+      background: rgba(0,245,255,0.05);
+      border: 1px solid rgba(0,245,255,0.15);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .pstat-val { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--cyan); }
+    .pstat-label { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.5px; }
+
+    .about-content h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .about-content p { color: var(--text-muted); margin-bottom: 16px; font-size: 1.05rem; line-height: 1.9; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .skill-item {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 16px;
+      transition: all var(--transition);
+    }
+    .skill-item:hover { border-color: var(--cyan); transform: translateY(-2px); }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 8px; }
+    .skill-name { font-weight: 700; font-size: 0.95rem; color: #fff; margin-bottom: 4px; }
+    .skill-desc { font-size: 0.78rem; color: var(--text-muted); }
+    .skill-bar {
+      height: 3px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 2px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--cyan), var(--violet));
+      box-shadow: 0 0 8px var(--cyan);
+      transition: width 1s ease;
+    }
+
+    /* ===========================
+       YOUTUBE
+    =========================== */
+    #youtube {
+      background: linear-gradient(180deg, transparent, rgba(5,5,25,0.9), transparent);
+    }
+
+    .yt-channel-banner {
+      background: linear-gradient(135deg, rgba(255,0,0,0.1), rgba(155,89,255,0.1));
+      border: 1px solid rgba(255,0,0,0.3);
+      border-radius: 16px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+    }
+    .yt-channel-banner::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -20%;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(255,0,0,0.1), transparent);
+      pointer-events: none;
+    }
+    .yt-logo { font-size: 3rem; flex-shrink: 0; }
+    .yt-info h3 { font-family: var(--font-display); font-size: 1.2rem; color: #fff; margin-bottom: 4px; }
+    .yt-info p { color: var(--text-muted); font-size: 0.9rem; }
+    .yt-info-actions { margin-left: auto; flex-shrink: 0; }
+
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .video-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .video-card:hover { border-color: rgba(255,0,0,0.5); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(255,0,0,0.2); }
+
+    .video-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #1a0a2a, #0a1a2a);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-thumb-content {
+      text-align: center;
+      color: var(--text-muted);
+    }
+    .video-thumb-content .big-icon { font-size: 2.5rem; margin-bottom: 6px; }
+    .video-thumb-content p { font-size: 0.75rem; }
+
+    .video-play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.5);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .video-card:hover .video-play-btn { opacity: 1; }
+    .play-circle {
+      width: 56px; height: 56px;
+      background: rgba(255,0,0,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 0 30px rgba(255,0,0,0.5);
+    }
+
+    .video-duration {
+      position: absolute;
+      bottom: 8px; right: 8px;
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      font-size: 0.7rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+    }
+
+    .video-info { padding: 16px; }
+    .video-info h4 { font-weight: 700; font-size: 0.95rem; color: #fff; margin-bottom: 8px; line-height: 1.4; }
+    .video-meta { display: flex; align-items: center; gap: 12px; font-size: 0.78rem; color: var(--text-muted); }
+    .video-views::before { content: '👁 '; }
+    .video-date::before { content: '📅 '; }
+
+    .yt-shorts-section { margin-top: 48px; }
+    .shorts-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .shorts-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);
+    }
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+    .short-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .short-card:hover { border-color: rgba(255, 45, 159, 0.5); transform: translateY(-3px); }
+    .short-thumb {
+      aspect-ratio: 9/16;
+      background: linear-gradient(180deg, #1a0a2a, #0a1a3a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      position: relative;
+    }
+    .short-label {
+      position: absolute;
+      top: 8px; left: 8px;
+      background: rgba(255,0,0,0.9);
+      color: #fff;
+      font-size: 0.6rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: var(--font-display);
+      letter-spacing: 1px;
+    }
+    .short-info { padding: 10px; }
+    .short-info p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+
+    /* Skeleton loading animation */
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .sk-box {
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.5s infinite;
+    }
+    .sk-line {
+      height: 10px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.5s infinite;
+      margin: 4px 0;
+    }
+    /* Live short card (fetched from API) */
+    .short-card-live {
+      display: block;
+      text-decoration: none;
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all var(--transition);
+      cursor: pointer;
+    }
+    .short-card-live:hover {
+      border-color: rgba(255, 45, 159, 0.6);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 30px rgba(255, 45, 159, 0.2);
+    }
+    .short-card-live .short-thumb {
+      aspect-ratio: 9/16;
+      position: relative;
+      overflow: hidden;
+      background: #0d0d25;
+    }
+    .short-card-live .short-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .short-card-live:hover .short-thumb img { transform: scale(1.06); }
+    .short-card-live .short-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.75) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .short-card-live:hover .short-overlay { opacity: 1; }
+    .short-play-btn {
+      width: 44px; height: 44px;
+      background: rgba(255,45,159,0.9);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 0 20px rgba(255,45,159,0.6);
+    }
+    .short-card-live .short-label {
+      position: absolute;
+      top: 8px; left: 8px;
+      background: rgba(255,0,0,0.9);
+      color: #fff;
+      font-size: 0.6rem;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-family: var(--font-display);
+      letter-spacing: 1px;
+      z-index: 2;
+    }
+    .short-card-live .short-views {
+      position: absolute;
+      bottom: 8px; right: 8px;
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-display);
+      z-index: 2;
+    }
+    .short-card-live .short-info { padding: 10px 12px; }
+    .short-card-live .short-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .yt-cta { text-align: center; margin-top: 40px; }
+
+    /* ===========================
+       COURSES
+    =========================== */
+    #courses { }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .course-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .course-card:hover { transform: translateY(-6px); }
+    .course-card:hover .course-cover { filter: brightness(1.1); }
+
+    .course-cover {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+      transition: filter var(--transition);
+    }
+    .course-cover.red { background: linear-gradient(135deg, #1a0000, #3a0000); border-bottom: 1px solid rgba(255,0,0,0.2); }
+    .course-cover.violet { background: linear-gradient(135deg, #0f001a, #1a0030); border-bottom: 1px solid rgba(155,89,255,0.2); }
+    .course-cover.cyan { background: linear-gradient(135deg, #001a1a, #00302a); border-bottom: 1px solid rgba(0,245,255,0.2); }
+
+    .course-cover-glow {
+      position: absolute;
+      bottom: -20px;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      filter: blur(20px);
+      opacity: 0.5;
+    }
+    .course-cover.red .course-cover-glow { background: red; }
+    .course-cover.violet .course-cover-glow { background: var(--violet); }
+    .course-cover.cyan .course-cover-glow { background: var(--cyan); }
+
+    .course-badge {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: rgba(0,0,0,0.7);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      font-family: var(--font-display);
+      color: var(--gold);
+      border: 1px solid rgba(255,215,0,0.3);
+    }
+
+    .course-body { padding: 24px; }
+    .course-cat { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 2px; margin-bottom: 8px; text-transform: uppercase; }
+    .course-title { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.3; }
+    .course-desc { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px; line-height: 1.7; }
+    .course-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .course-price { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--gold); }
+    .course-price .old { font-size: 0.8rem; color: var(--text-muted); text-decoration: line-through; margin-right: 6px; }
+
+    /* ===========================
+       PORTFOLIO
+    =========================== */
+    #portfolio {
+      background: linear-gradient(180deg, transparent, rgba(5,5,25,0.7), transparent);
+    }
+
+    .portfolio-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .ptab {
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all var(--transition);
+      background: transparent;
+    }
+    .ptab:hover, .ptab.active {
+      background: rgba(0, 245, 255, 0.1);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .port-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all var(--transition);
+    }
+    .port-card:hover { border-color: var(--violet); transform: translateY(-4px); box-shadow: var(--shadow-violet); }
+
+    .port-preview {
+      aspect-ratio: 16/10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .port-preview.vid { background: linear-gradient(135deg, #0a0020, #001a2a); }
+    .port-preview.gfx { background: linear-gradient(135deg, #1a0020, #0a0030); }
+    .port-preview.xls { background: linear-gradient(135deg, #001a00, #0a2a0a); }
+    .port-preview.doc { background: linear-gradient(135deg, #001020, #001a30); }
+    .port-preview.ppt { background: linear-gradient(135deg, #1a0800, #2a1000); }
+
+    .port-cat-badge {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: rgba(0,0,0,0.8);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.68rem;
+      font-family: var(--font-display);
+      letter-spacing: 0.5px;
+    }
+
+    .port-info { padding: 18px; }
+    .port-title { font-weight: 700; font-size: 0.95rem; color: #fff; margin-bottom: 6px; }
+    .port-desc { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; line-height: 1.6; }
+    .port-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .port-client { font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+    .port-client::before { content: '🏢'; }
+
+    /* ===========================
+       SERVICES
+    =========================== */
+    #services { }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 28px;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      border-radius: 2px 0 0 2px;
+    }
+    .service-card.c1::before { background: linear-gradient(180deg, var(--cyan), var(--violet)); }
+    .service-card.c2::before { background: linear-gradient(180deg, var(--violet), var(--pink)); }
+    .service-card.c3::before { background: linear-gradient(180deg, var(--pink), var(--cyan)); }
+    .service-card.c4::before { background: linear-gradient(180deg, var(--gold), #ff8c00); }
+
+    .service-card:hover { border-color: rgba(0, 245, 255, 0.3); transform: translateX(4px); box-shadow: -4px 0 20px rgba(0,245,255,0.1); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .service-card.c1 .service-icon { background: rgba(0,245,255,0.1); border: 1px solid rgba(0,245,255,0.2); }
+    .service-card.c2 .service-icon { background: rgba(155,89,255,0.1); border: 1px solid rgba(155,89,255,0.2); }
+    .service-card.c3 .service-icon { background: rgba(255,45,159,0.1); border: 1px solid rgba(255,45,159,0.2); }
+    .service-card.c4 .service-icon { background: rgba(255,215,0,0.1); border: 1px solid rgba(255,215,0,0.2); }
+
+    .service-info { flex: 1; }
+    .service-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .service-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 14px; line-height: 1.7; }
+    .service-features { list-style: none; margin-bottom: 20px; }
+    .service-features li {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      padding: 3px 0;
+      padding-left: 18px;
+      position: relative;
+    }
+    .service-features li::before {
+      content: '▸';
+      position: absolute;
+      left: 0;
+      color: var(--cyan);
+    }
+    .service-price {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .service-card.c1 .service-price { color: var(--cyan); }
+    .service-card.c2 .service-price { color: var(--violet); }
+    .service-card.c3 .service-price { color: var(--pink); }
+    .service-card.c4 .service-price { color: var(--gold); }
+
+    .services-cta { text-align: center; margin-top: 48px; }
+    .services-cta p { color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem; }
+    .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .portfolio-cta { text-align: center; margin-top: 48px; }
+    .portfolio-cta p { color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem; }
+
+    .hire-cta { text-align: center; margin-top: 32px; }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .trust-card {
+      background: var(--bg-glass);
+      border: 1px solid var(--border-glow);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      transition: all var(--transition);
+    }
+    .trust-card:hover {
+      border-color: var(--cyan);
+      box-shadow: var(--shadow-cyan);
+      transform: translateY(-4px);
+    }
+    .trust-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+    .trust-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+    .trust-desc {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* ===========================
+       SOCIAL LINKS
+    =========================== */
+    #social { background: linear-gradient(180deg, transparent, rgba(10, 5, 30, 0.8), transparent); }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+    }
+
+    .social-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 28px 16px;
+      text-align: center;
+      text-decoration: none;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .social-icon-wrap {
+      width: 60px; height: 60px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      transition: all var(--transition);
+    }
+    .social-name { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: #fff; }
+    .social-handle { font-size: 0.75rem; color: var(--text-muted); }
+
+    .social-card.syt { border-color: rgba(255,0,0,0.2); }
+    .social-card.syt .social-icon-wrap { background: rgba(255,0,0,0.1); border: 1px solid rgba(255,0,0,0.3); }
+    .social-card.syt:hover { border-color: rgba(255,0,0,0.6); box-shadow: 0 0 30px rgba(255,0,0,0.3); transform: translateY(-6px); }
+
+    .social-card.sfb { border-color: rgba(24,119,242,0.2); }
+    .social-card.sfb .social-icon-wrap { background: rgba(24,119,242,0.1); border: 1px solid rgba(24,119,242,0.3); }
+    .social-card.sfb:hover { border-color: rgba(24,119,242,0.6); box-shadow: 0 0 30px rgba(24,119,242,0.3); transform: translateY(-6px); }
+
+    .social-card.sig { border-color: rgba(225,48,108,0.2); }
+    .social-card.sig .social-icon-wrap { background: rgba(225,48,108,0.1); border: 1px solid rgba(225,48,108,0.3); }
+    .social-card.sig:hover { border-color: rgba(225,48,108,0.6); box-shadow: 0 0 30px rgba(225,48,108,0.3); transform: translateY(-6px); }
+
+    .social-card.spt { border-color: rgba(230,0,35,0.2); }
+    .social-card.spt .social-icon-wrap { background: rgba(230,0,35,0.1); border: 1px solid rgba(230,0,35,0.3); }
+    .social-card.spt:hover { border-color: rgba(230,0,35,0.6); box-shadow: 0 0 30px rgba(230,0,35,0.3); transform: translateY(-6px); }
+
+    .social-card.sfl { border-color: rgba(0,161,214,0.2); }
+    .social-card.sfl .social-icon-wrap { background: rgba(0,161,214,0.1); border: 1px solid rgba(0,161,214,0.3); }
+    .social-card.sfl:hover { border-color: rgba(0,161,214,0.6); box-shadow: 0 0 30px rgba(0,161,214,0.3); transform: translateY(-6px); }
+
+    /* ===========================
+       CONTACT
+    =========================== */
+    #contact { }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .contact-info p { color: var(--text-muted); font-size: 1rem; margin-bottom: 32px; line-height: 1.8; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding: 14px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      transition: all var(--transition);
+    }
+    .contact-item:hover { border-color: var(--cyan); }
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      background: rgba(0,245,255,0.1);
+      border: 1px solid rgba(0,245,255,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-label { font-size: 0.75rem; color: var(--text-muted); margin-bottom: 2px; }
+    .contact-item-val { font-weight: 600; color: #fff; font-size: 0.9rem; }
+
+    .contact-form {
+      background: var(--bg-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 32px;
+    }
+    .contact-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: all var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0,245,255,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: var(--bg-card); }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      color: #00ff88;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: rgba(0, 0, 0, 0.6);
+      border-top: 1px solid rgba(0, 245, 255, 0.1);
+      padding: 60px 0 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .logo-text { margin-bottom: 14px; display: block; }
+    .footer-brand p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.8; margin-bottom: 20px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .fsocial {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all var(--transition);
+    }
+    .fsocial:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: var(--shadow-cyan); }
+
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .footer-links a::before { content: '›'; color: var(--cyan); }
+    .footer-links a:hover { color: var(--cyan); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .footer-bottom p { color: var(--text-muted); font-size: 0.82rem; }
+    .footer-bottom span { color: var(--cyan); }
+
+    /* Anime decorative element */
+    .footer-deco {
+      position: absolute;
+      bottom: 0; right: 0;
+      opacity: 0.04;
+      font-size: 12rem;
+      font-family: var(--font-jp);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ===========================
+       SCROLL TO TOP
+    =========================== */
+    #scroll-top {
+      position: fixed;
+      bottom: 30px; right: 30px;
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all var(--transition);
+      z-index: 900;
+      border: none;
+      color: #000;
+      font-size: 1.1rem;
+      box-shadow: var(--shadow-cyan);
+    }
+    #scroll-top.visible { opacity: 1; transform: translateY(0); }
+    #scroll-top:hover { transform: translateY(-3px); box-shadow: 0 0 30px rgba(0,245,255,0.6); }
+
+    /* ===========================
+       ANIMATIONS / REVEALS
+    =========================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* Stagger delays */
+    .d1 { transition-delay: 0.1s !important; }
+    .d2 { transition-delay: 0.2s !important; }
+    .d3 { transition-delay: 0.3s !important; }
+    .d4 { transition-delay: 0.4s !important; }
+    .d5 { transition-delay: 0.5s !important; }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 1024px) {
+      .hero-content { grid-template-columns: 1fr; text-align: center; gap: 60px; }
+      .hero-avatar-wrap { justify-content: center; }
+      .hero-desc { margin: 0 auto 36px; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .courses-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .social-grid { grid-template-columns: repeat(3, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-socials { display: none; }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 70px 0; }
+      .videos-grid { grid-template-columns: 1fr 1fr; }
+      .shorts-grid { grid-template-columns: repeat(3, 1fr); }
+      .courses-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: repeat(2, 1fr); }
+      .avatar-ring { width: 260px; height: 260px; }
+      .yt-channel-banner { flex-direction: column; text-align: center; }
+      .yt-info-actions { margin-left: 0; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .videos-grid { grid-template-columns: 1fr; }
+      .shorts-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: 1fr; }
+      .portfolio-tabs { gap: 6px; }
+      .social-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== BACKGROUND CANVAS ==================== -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- ==================== NAVBAR ==================== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <div class="logo-icon">IK</div>
+        <div class="logo-text">
+          Ishra Kun
+          <span>TUTORIALS</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#youtube">YouTube</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-socials">
+        <a href="https://www.youtube.com/@ishrakunstutorial" target="_blank" class="nav-social-icon yt" title="YouTube">▶</a>
+        <a href="https://facebook.com/IshraKun" target="_blank" class="nav-social-icon fb" title="Facebook">f</a>
+        <a href="https://instagram.com/IshraKun" target="_blank" class="nav-social-icon ig" title="Instagram">◉</a>
+        <a href="https://pinterest.com/IshraKun" target="_blank" class="nav-social-icon pt" title="Pinterest">P</a>
+      </div>
+
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mobile-close" id="mobile-close">✕</span>
+  <a href="#home" class="mob-link">Home</a>
+  <a href="#about" class="mob-link">About</a>
+  <a href="#youtube" class="mob-link">YouTube</a>
+  <a href="#courses" class="mob-link">Courses</a>
+  <a href="#portfolio" class="mob-link">Portfolio</a>
+  <a href="#services" class="mob-link">Services</a>
+  <a href="#contact" class="mob-link">Contact</a>
+</div>
+
+<!-- ==================== HERO ==================== -->
+<section id="home" class="section">
+  <div class="hero-grid-lines"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">🎌 Creator & Freelancer</div>
+        <div class="hero-jp">イシュラ クン のチュートリアル</div>
+        <h1 class="hero-title">Grow Faster on YouTube with Pro Editing & Design</h1>
+        <p class="hero-subtitle">Learn • Create • Grow</p>
+        <p class="hero-desc">
+          I help creators increase views, CTR, and engagement using high-quality video editing, thumbnails, and AI-powered workflows.
+        </p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-primary">
+            💼 Hire Me
+          </a>
+          <a href="#portfolio" class="btn btn-outline">
+            📂 View Portfolio
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">10K+</div>
+            <div class="stat-label">SUBSCRIBERS</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">TUTORIALS</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5★</div>
+            <div class="stat-label">FREELANCER</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-avatar-wrap">
+        <div class="avatar-ring">
+          <div class="avatar-inner">
+            <!-- Real Profile Photo -->
+            <img src="ishrakun_profile_compressed.jpg" alt="Ishra Kun" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+            <!-- Hidden SVG kept for fallback -->
+            <svg class="anime-char" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg" style="display:none">
+              <defs>
+                <linearGradient id="skinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#fde8c8"/>
+                  <stop offset="100%" style="stop-color:#f5c9a0"/>
+                </linearGradient>
+                <linearGradient id="hairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#1a0a30"/>
+                  <stop offset="100%" style="stop-color:#3a1a5a"/>
+                </linearGradient>
+                <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#0d0d25"/>
+                  <stop offset="100%" style="stop-color:#1a1a40"/>
+                </linearGradient>
+                <linearGradient id="eyeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style="stop-color:#00f5ff"/>
+                  <stop offset="100%" style="stop-color:#9b59ff"/>
+                </linearGradient>
+                <filter id="glow">
+                  <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                  <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+              </defs>
+
+              <!-- Body / Hoodie -->
+              <ellipse cx="130" cy="210" rx="60" ry="40" fill="url(#shirtGrad)"/>
+              <rect x="75" y="175" width="110" height="60" rx="20" fill="url(#shirtGrad)"/>
+
+              <!-- Hoodie details -->
+              <rect x="115" y="178" width="30" height="30" rx="4" fill="rgba(0,245,255,0.15)" stroke="rgba(0,245,255,0.3)" stroke-width="0.5"/>
+              <!-- Kanban -->
+              <text x="130" y="195" text-anchor="middle" font-size="10" fill="rgba(0,245,255,0.8)" font-family="monospace">IK</text>
+
+              <!-- Cyan glowing lines on hoodie -->
+              <line x1="85" y1="200" x2="105" y2="200" stroke="rgba(0,245,255,0.4)" stroke-width="1.5" filter="url(#glow)"/>
+              <line x1="155" y1="200" x2="175" y2="200" stroke="rgba(0,245,255,0.4)" stroke-width="1.5" filter="url(#glow)"/>
+
+              <!-- Neck -->
+              <rect x="118" y="155" width="24" height="28" rx="8" fill="url(#skinGrad)"/>
+
+              <!-- Head -->
+              <ellipse cx="130" cy="130" rx="50" ry="55" fill="url(#skinGrad)"/>
+
+              <!-- Hair - back -->
+              <ellipse cx="130" cy="110" rx="52" ry="38" fill="url(#hairGrad)"/>
+              <ellipse cx="130" cy="82" rx="46" ry="30" fill="url(#hairGrad)"/>
+
+              <!-- Hair strands -->
+              <path d="M84 105 Q70 90 78 70 Q82 58 90 65 Q84 78 88 95 Z" fill="url(#hairGrad)"/>
+              <path d="M176 105 Q190 90 182 70 Q178 58 170 65 Q176 78 172 95 Z" fill="url(#hairGrad)"/>
+              <path d="M108 80 Q110 60 118 55 Q124 52 130 55" stroke="url(#hairGrad)" stroke-width="12" stroke-linecap="round" fill="none"/>
+              <path d="M130 55 Q136 52 142 55 Q150 60 152 80" stroke="url(#hairGrad)" stroke-width="12" stroke-linecap="round" fill="none"/>
+              <!-- Ahoge (anime hair strand) -->
+              <path d="M130 80 Q135 65 128 55 Q133 50 138 58" stroke="#2a1a4a" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+              <!-- Hair front -->
+              <path d="M85 120 Q88 100 96 95 Q100 92 104 98 Q100 110 102 122 Z" fill="url(#hairGrad)"/>
+              <path d="M175 120 Q172 100 164 95 Q160 92 156 98 Q160 110 158 122 Z" fill="url(#hairGrad)"/>
+
+              <!-- Eyebrows -->
+              <path d="M107 112 Q113 108 119 110" stroke="#3a1a5a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M141 110 Q147 108 153 112" stroke="#3a1a5a" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+              <!-- Eyes (anime style) -->
+              <!-- Left eye -->
+              <ellipse cx="113" cy="122" rx="10" ry="12" fill="url(#eyeGrad)" filter="url(#glow)"/>
+              <ellipse cx="113" cy="122" rx="7" ry="9" fill="#050510"/>
+              <ellipse cx="113" cy="122" rx="4" ry="5" fill="url(#eyeGrad)" opacity="0.9"/>
+              <circle cx="116" cy="118" r="2.5" fill="white" opacity="0.9"/>
+              <circle cx="110" cy="124" r="1.2" fill="white" opacity="0.5"/>
+              <!-- Eye shine -->
+              <ellipse cx="113" cy="122" rx="10" ry="12" fill="none" stroke="rgba(0,245,255,0.6)" stroke-width="0.5"/>
+
+              <!-- Right eye -->
+              <ellipse cx="147" cy="122" rx="10" ry="12" fill="url(#eyeGrad)" filter="url(#glow)"/>
+              <ellipse cx="147" cy="122" rx="7" ry="9" fill="#050510"/>
+              <ellipse cx="147" cy="122" rx="4" ry="5" fill="url(#eyeGrad)" opacity="0.9"/>
+              <circle cx="150" cy="118" r="2.5" fill="white" opacity="0.9"/>
+              <circle cx="144" cy="124" r="1.2" fill="white" opacity="0.5"/>
+              <ellipse cx="147" cy="122" rx="10" ry="12" fill="none" stroke="rgba(0,245,255,0.6)" stroke-width="0.5"/>
+
+              <!-- Eyelashes -->
+              <path d="M103 116 Q107 112 113 110" stroke="#1a0a30" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M123 110 Q129 112 133 116" stroke="#1a0a30" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M137 116 Q141 112 147 110" stroke="#1a0a30" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M157 110 Q163 112 167 116" stroke="#1a0a30" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+              <!-- Nose -->
+              <path d="M127 135 Q130 140 133 135" stroke="#e0a882" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+
+              <!-- Mouth / Smile -->
+              <path d="M120 148 Q130 156 140 148" stroke="#c8845a" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+              <!-- Cheek blush -->
+              <ellipse cx="105" cy="138" rx="10" ry="6" fill="rgba(255,150,120,0.3)"/>
+              <ellipse cx="155" cy="138" rx="10" ry="6" fill="rgba(255,150,120,0.3)"/>
+
+              <!-- Ears -->
+              <ellipse cx="80" cy="128" rx="8" ry="10" fill="url(#skinGrad)"/>
+              <ellipse cx="180" cy="128" rx="8" ry="10" fill="url(#skinGrad)"/>
+
+              <!-- Headphones -->
+              <path d="M80 118 Q80 95 130 90 Q180 95 180 118" stroke="#1a1a40" stroke-width="8" stroke-linecap="round" fill="none"/>
+              <rect x="70" y="116" width="20" height="26" rx="8" fill="#1a1a40" stroke="rgba(0,245,255,0.5)" stroke-width="1"/>
+              <rect x="170" y="116" width="20" height="26" rx="8" fill="#1a1a40" stroke="rgba(0,245,255,0.5)" stroke-width="1"/>
+              <!-- Headphone glow -->
+              <rect x="70" y="116" width="20" height="26" rx="8" fill="rgba(0,245,255,0.1)" filter="url(#glow)"/>
+              <rect x="170" y="116" width="20" height="26" rx="8" fill="rgba(0,245,255,0.1)" filter="url(#glow)"/>
+
+              <!-- Sparkle effects -->
+              <text x="60" y="100" font-size="12" fill="rgba(0,245,255,0.8)" filter="url(#glow)">✦</text>
+              <text x="190" y="95" font-size="8" fill="rgba(155,89,255,0.8)" filter="url(#glow)">✦</text>
+              <text x="195" y="155" font-size="10" fill="rgba(0,245,255,0.6)" filter="url(#glow)">✦</text>
+            </svg>
+          </div>
+
+          <!-- Floating badges -->
+          <div class="float-badge"><span class="icon">🎬</span> Video Editor</div>
+          <div class="float-badge"><span class="icon">🤖</span> AI Creator</div>
+          <div class="float-badge"><span class="icon">🎨</span> Graphic Design</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="section-title reveal">About Me</div>
+    <div class="glow-line reveal"></div>
+    <p class="section-sub reveal">私について — <span>Who is Ishra Kun?</span></p>
+
+    <div class="about-grid">
+      <!-- Profile Card -->
+      <div class="profile-card reveal-left">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar">
+            <!-- Real Profile Photo -->
+            <img src="ishrakun_profile_compressed.jpg" alt="Ishra Kun" style="width:100%;height:100%;object-fit:cover;" />
+          </div>
+          <div class="profile-online"></div>
+        </div>
+
+        <div class="profile-name">Ishra Kun</div>
+        <div class="profile-role">Creator & Freelancer</div>
+
+        <div class="profile-badges">
+          <span class="tag">YouTube</span>
+          <span class="tag violet">Freelancer</span>
+          <span class="tag pink">Designer</span>
+        </div>
+
+        <p style="color:var(--text-muted);font-size:0.85rem;">
+          Passionate about teaching digital skills and creating content that helps people grow online.
+        </p>
+
+        <div class="profile-stats">
+          <div class="pstat">
+            <div class="pstat-val">50+</div>
+            <div class="pstat-label">Videos</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">5★</div>
+            <div class="pstat-label">Rating</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">3yr</div>
+            <div class="pstat-label">Experience</div>
+          </div>
+          <div class="pstat">
+            <div class="pstat-val">100+</div>
+            <div class="pstat-label">Clients</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Content -->
+      <div class="about-content reveal-right">
+        <h3>Hello! I'm Ishra Kun 👋</h3>
+        <p>
+          I'm a passionate YouTube creator, freelancer, and digital artist based online, dedicated to teaching practical digital skills that help creators and businesses grow in today's fast-moving world.
+        </p>
+        <p>
+          My content focuses on making complex tools simple — from AI-powered workflows to professional video editing and stunning graphic design. Whether you're a beginner or a pro, there's something here for you.
+        </p>
+        <p>
+          On Freelancer.com, I deliver professional-grade video editing, logo design, banners, thumbnails, and document work. My mission: help your brand stand out.
+        </p>
+
+        <div class="skills-grid">
+          <div class="skill-item d1 reveal">
+            <div class="skill-icon">🎬</div>
+            <div class="skill-name">Video Editing</div>
+            <div class="skill-desc">CapCut, Premiere Pro, dynamic cuts</div>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div>
+          </div>
+          <div class="skill-item d2 reveal">
+            <div class="skill-icon">🤖</div>
+            <div class="skill-name">AI Tools</div>
+            <div class="skill-desc">ChatGPT, Midjourney, AI workflows</div>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+          </div>
+          <div class="skill-item d3 reveal">
+            <div class="skill-icon">🎨</div>
+            <div class="skill-name">Graphic Design</div>
+            <div class="skill-desc">Logos, banners, thumbnails, branding</div>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div>
+          </div>
+          <div class="skill-item d4 reveal">
+            <div class="skill-icon">📊</div>
+            <div class="skill-name">MS Office Suite</div>
+            <div class="skill-desc">Excel, Word, PowerPoint expert</div>
+            <div class="skill-bar"><div class="skill-bar-fill" style="width:92%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== YOUTUBE ==================== -->
+<section id="youtube" class="section">
+  <div class="container">
+    <div class="section-title reveal">YouTube Channel</div>
+    <div class="glow-line reveal"></div>
+    <p class="section-sub reveal">最新動画 — <span>Latest Videos & Shorts</span></p>
+
+    <div class="yt-channel-banner reveal" style="padding:0;overflow:hidden;display:block;border:2px solid rgba(155,89,255,0.4);">
+      <img src="ishrakun_banner_compressed.jpg" alt="Ishra Kun's Tutorial Banner" style="width:100%;display:block;border-radius:14px 14px 0 0;" />
+      <div style="display:flex;align-items:center;gap:20px;padding:20px 28px;background:linear-gradient(135deg,rgba(255,0,0,0.08),rgba(155,89,255,0.08));">
+        <img src="ishrakun_profile_compressed.jpg" alt="Ishra Kun" style="width:56px;height:56px;border-radius:50%;border:2px solid var(--cyan);object-fit:cover;flex-shrink:0;" />
+        <div class="yt-info">
+          <h3>Ishra Kun's Tutorials</h3>
+          <p>YouTube • 10K+ Subscribers • Tutorials on AI, Editing & Design</p>
+        </div>
+        <div class="yt-info-actions" style="margin-left:auto;">
+          <a href="https://www.youtube.com/channel/UCkMwez56xwnT1qByZgQEiWw" target="_blank" class="btn btn-primary">Subscribe Now</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live YouTube Videos Grid -->
+    <div id="live-videos-status" style="text-align:center;color:var(--text-muted);font-size:0.85rem;margin-bottom:16px;font-family:var(--font-display);letter-spacing:1px;"></div>
+    <div class="videos-grid" id="live-videos-grid">
+      <!-- Skeleton loaders -->
+      <div class="video-card"><div class="video-thumb sk-box" style="aspect-ratio:16/9;"></div><div class="video-info"><div class="sk-line" style="height:14px;margin-bottom:8px;"></div><div class="sk-line" style="height:10px;width:60%;"></div></div></div>
+      <div class="video-card"><div class="video-thumb sk-box" style="aspect-ratio:16/9;"></div><div class="video-info"><div class="sk-line" style="height:14px;margin-bottom:8px;"></div><div class="sk-line" style="height:10px;width:60%;"></div></div></div>
+      <div class="video-card"><div class="video-thumb sk-box" style="aspect-ratio:16/9;"></div><div class="video-info"><div class="sk-line" style="height:14px;margin-bottom:8px;"></div><div class="sk-line" style="height:10px;width:60%;"></div></div></div>
+      <div class="video-card"><div class="video-thumb sk-box" style="aspect-ratio:16/9;"></div><div class="video-info"><div class="sk-line" style="height:14px;margin-bottom:8px;"></div><div class="sk-line" style="height:10px;width:60%;"></div></div></div>
+      <div class="video-card"><div class="video-thumb sk-box" style="aspect-ratio:16/9;"></div><div class="video-info"><div class="sk-line" style="height:14px;margin-bottom:8px;"></div><div class="sk-line" style="height:10px;width:60%;"></div></div></div>
+      <div class="video-card"><div class="video-thumb sk-box" style="aspect-ratio:16/9;"></div><div class="video-info"><div class="sk-line" style="height:14px;margin-bottom:8px;"></div><div class="sk-line" style="height:10px;width:60%;"></div></div></div>
+    </div>
+    <!-- Live video data config -->
+    <div id="live-videos-config"
+      data-channel-id="UCkMwez56xwnT1qByZgQEiWw"
+      data-api-key=""
+      data-max-results="6"
+      style="display:none"></div>
+
+    <!-- =====================================================
+         🩳 YOUTUBE SHORTS — AUTO FETCHING SECTION
+         -------------------------------------------------------
+         HOW TO ACTIVATE (takes 5 minutes, it's free):
+
+         STEP 1 — Get a YouTube API Key (FREE):
+           → Visit: https://console.cloud.google.com
+           → Create a new Project
+           → Go to "APIs & Services" → "Library"
+           → Search "YouTube Data API v3" → Enable it
+           → Go to "Credentials" → "Create Credentials" → "API Key"
+           → Copy the key
+
+         STEP 2 — Get Your Channel ID:
+           → Go to: https://youtube.com/@ishukunstutorial
+           → Right-click the page → "View Page Source"
+           → Press Ctrl+F and search: "channelId"
+           → Copy the value (looks like: UCxxxxxxxxxxxxxxxx)
+              OR use: https://www.youtube.com/account_advanced
+
+         STEP 3 — Paste both values below in the data attributes:
+           data-api-key="PASTE_YOUR_API_KEY_HERE"
+           data-channel-id="PASTE_YOUR_CHANNEL_ID_HERE"
+
+         DONE! Save the file. Shorts will auto-load every visit.
+    ===================================================== -->
+    <div class="yt-shorts-section reveal">
+      <div class="shorts-title">
+        🩳 YouTube Shorts
+        <span id="shorts-status" style="font-size:0.7rem;color:var(--text-muted);font-family:var(--font-body);font-weight:400;margin-left:8px;letter-spacing:0;"></span>
+      </div>
+
+      <!-- ✏️ EDIT THESE TWO data- VALUES TO ACTIVATE AUTO-LOADING -->
+      <div id="shorts-config"
+        data-api-key="YOUR_YOUTUBE_API_KEY_HERE"
+        data-channel-id="UCkMwez56xwnT1qByZgQEiWw"
+        data-max-results="10"
+        style="display:none">
+      </div>
+
+      <!-- Shorts grid — cards injected here by JS -->
+      <div class="shorts-grid" id="shorts-grid">
+        <!-- Loading skeleton placeholders -->
+        <div class="short-card short-skeleton"><div class="short-thumb sk-box"></div><div class="short-info"><p class="sk-line"></p></div></div>
+        <div class="short-card short-skeleton"><div class="short-thumb sk-box"></div><div class="short-info"><p class="sk-line"></p></div></div>
+        <div class="short-card short-skeleton"><div class="short-thumb sk-box"></div><div class="short-info"><p class="sk-line"></p></div></div>
+        <div class="short-card short-skeleton"><div class="short-thumb sk-box"></div><div class="short-info"><p class="sk-line"></p></div></div>
+        <div class="short-card short-skeleton"><div class="short-thumb sk-box"></div><div class="short-info"><p class="sk-line"></p></div></div>
+      </div>
+
+      <!-- Setup notice (shown if API key not set) -->
+      <div id="shorts-notice" style="display:none;text-align:center;padding:32px 24px;background:rgba(255,215,0,0.04);border:1px dashed rgba(255,215,0,0.25);border-radius:14px;margin-top:8px;">
+        <div style="font-size:2.2rem;margin-bottom:12px;">⚙️</div>
+        <p style="color:var(--gold);font-family:var(--font-display);font-size:0.85rem;margin-bottom:10px;letter-spacing:1px;">AUTO-LOAD NOT ACTIVATED YET</p>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.9;max-width:500px;margin:0 auto;">
+          Add your free YouTube API key &amp; Channel ID to the
+          <code style="color:var(--cyan);background:rgba(0,245,255,0.08);padding:1px 7px;border-radius:4px;">#shorts-config</code>
+          div in the HTML to auto-display your latest Shorts here.<br><br>
+          👉 Free key: <a href="https://console.cloud.google.com" target="_blank" style="color:var(--cyan);text-decoration:underline;">console.cloud.google.com</a>
+          → Enable <strong style="color:#fff;">YouTube Data API v3</strong> → Create API Key
+        </p>
+      </div>
+    </div>
+
+    <!-- CUSTOMIZE: Replace with your YouTube channel URL -->
+    <div class="yt-cta reveal">
+      <a href="https://www.youtube.com/channel/UCkMwez56xwnT1qByZgQEiWw" target="_blank" class="btn btn-outline">
+        ▶ Visit Full Channel →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== COURSES ==================== -->
+<section id="courses" class="section">
+  <div class="container">
+    <div class="section-title reveal">Courses</div>
+    <div class="glow-line reveal"></div>
+    <p class="section-sub reveal">コース — <span>Level Up Your Skills</span></p>
+
+    <div class="courses-grid">
+      <!-- Course 1 -->
+      <div class="course-card reveal d1">
+        <div class="course-cover red">
+          <span style="z-index:1;position:relative">📈</span>
+          <div class="course-cover-glow"></div>
+          <div class="course-badge">🔥 Bestseller</div>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">YouTube Growth</div>
+          <div class="course-title">YouTube Mastery – 0 to 10K Subscribers</div>
+          <div class="course-desc">
+            Step-by-step system to grow your channel from scratch: niche selection, SEO, thumbnail design, monetization, and retention tactics.
+          </div>
+          <div class="course-meta">
+            <div>⏱ 8 Hours • 32 Lessons</div>
+            <div>⭐ 4.9 (128 reviews)</div>
+          </div>
+          <div class="course-price">
+            <span class="old">$49</span>$29
+          </div>
+          <br><br>
+          <!-- CUSTOMIZE: Replace with your actual course link -->
+          <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center">
+            Enroll Now →
+          </a>
+        </div>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="course-card reveal d2">
+        <div class="course-cover violet">
+          <span style="z-index:1;position:relative">✂️</span>
+          <div class="course-cover-glow"></div>
+          <div class="course-badge">⭐ Popular</div>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">Video Editing</div>
+          <div class="course-title">CapCut Pro – Full Editing Course</div>
+          <div class="course-desc">
+            Master CapCut from beginner to pro level. Effects, transitions, color grading, speed ramps, and viral reel techniques.
+          </div>
+          <div class="course-meta">
+            <div>⏱ 6 Hours • 25 Lessons</div>
+            <div>⭐ 4.8 (94 reviews)</div>
+          </div>
+          <div class="course-price">
+            <span class="old">$39</span>$19
+          </div>
+          <br><br>
+          <a href="#contact" class="btn btn-violet" style="width:100%;justify-content:center">
+            Enroll Now →
+          </a>
+        </div>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="course-card reveal d3">
+        <div class="course-cover cyan">
+          <span style="z-index:1;position:relative">🤖</span>
+          <div class="course-cover-glow"></div>
+          <div class="course-badge">🆕 New</div>
+        </div>
+        <div class="course-body">
+          <div class="course-cat">AI Tools</div>
+          <div class="course-title">AI Creator Toolkit – Full Workflow</div>
+          <div class="course-desc">
+            Use ChatGPT, Midjourney, and other AI tools to create content, automate workflows, and supercharge your creative output.
+          </div>
+          <div class="course-meta">
+            <div>⏱ 10 Hours • 40 Lessons</div>
+            <div>⭐ 4.9 (67 reviews)</div>
+          </div>
+          <div class="course-price">
+            <span class="old">$59</span>$35
+          </div>
+          <br><br>
+          <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center">
+            Enroll Now →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PORTFOLIO ==================== -->
+<section id="portfolio" class="section">
+  <div class="container">
+    <div class="section-title reveal">Portfolio</div>
+    <div class="glow-line reveal"></div>
+    <p class="section-sub reveal">ポートフォリオ — <span>My Work & Projects</span></p>
+
+    <div class="portfolio-tabs reveal">
+      <button class="ptab active" onclick="filterPortfolio('all', this)">🗂 All</button>
+      <button class="ptab" onclick="filterPortfolio('video', this)">🎬 Video Editing</button>
+      <button class="ptab" onclick="filterPortfolio('gfx', this)">🎨 Graphics Design</button>
+      <button class="ptab" onclick="filterPortfolio('excel', this)">📊 MS Excel</button>
+      <button class="ptab" onclick="filterPortfolio('word', this)">📝 MS Word</button>
+      <button class="ptab" onclick="filterPortfolio('ppt', this)">📊 PowerPoint</button>
+    </div>
+
+    <!-- CUSTOMIZE: Add your actual portfolio items here -->
+    <div class="portfolio-grid" id="portfolio-grid">
+
+      <!-- Video Editing -->
+      <div class="port-card reveal d1" data-cat="video">
+        <div class="port-preview vid">
+          🎬
+          <div class="port-cat-badge" style="color:var(--cyan)">🎬 Video Edit</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Cinematic YouTube Intro</div>
+          <div class="port-desc">Anime-style intro with logo reveal, particle effects, and custom soundtrack sync.</div>
+          <div class="port-tags">
+            <span class="tag">CapCut</span>
+            <span class="tag violet">Premiere Pro</span>
+          </div>
+          <div class="port-client">YouTube Channel – TechReview Pro</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal d2" data-cat="video">
+        <div class="port-preview vid">
+          ✂️
+          <div class="port-cat-badge" style="color:var(--cyan)">🎬 Video Edit</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Product Review Video Edit</div>
+          <div class="port-desc">Fast-paced product showcase with dynamic transitions, B-roll, and color grading.</div>
+          <div class="port-tags">
+            <span class="tag">CapCut</span>
+            <span class="tag pink">Color Grade</span>
+          </div>
+          <div class="port-client">E-commerce Brand – GadgetHub</div>
+        </div>
+      </div>
+
+      <!-- Graphics Design -->
+      <div class="port-card reveal d3" data-cat="gfx">
+        <div class="port-preview gfx">
+          🎨
+          <div class="port-cat-badge" style="color:var(--violet)">🎨 Logo Design</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Anime-Inspired Channel Logo</div>
+          <div class="port-desc">Custom illustrated logo with gradient effects, suitable for YouTube, Instagram, and merch.</div>
+          <div class="port-tags">
+            <span class="tag violet">Logo</span>
+            <span class="tag">Illustrator</span>
+          </div>
+          <div class="port-client">YouTube Channel – AnimeFan98</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal d2" data-cat="gfx">
+        <div class="port-preview gfx">
+          🖼️
+          <div class="port-cat-badge" style="color:var(--violet)">🖼 Thumbnail</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Viral YouTube Thumbnail Pack</div>
+          <div class="port-desc">5-thumbnail pack with bold typography, face cutouts, and high-CTR layout design.</div>
+          <div class="port-tags">
+            <span class="tag violet">Thumbnail</span>
+            <span class="tag pink">Photoshop</span>
+          </div>
+          <div class="port-client">Creator – TechWithMike</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal d3" data-cat="gfx">
+        <div class="port-preview gfx">
+          🏷️
+          <div class="port-cat-badge" style="color:var(--violet)">🎨 Banner</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">YouTube Channel Art & Branding Kit</div>
+          <div class="port-desc">Full branding kit: banner, logo, intro card, end screen, and social profile headers.</div>
+          <div class="port-tags">
+            <span class="tag violet">Branding</span>
+            <span class="tag">Canva Pro</span>
+          </div>
+          <div class="port-client">Business – StartupXYZ</div>
+        </div>
+      </div>
+
+      <!-- MS Excel -->
+      <div class="port-card reveal d1" data-cat="excel">
+        <div class="port-preview xls">
+          📊
+          <div class="port-cat-badge" style="color:#00ff88">📊 Excel</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Automated Business Dashboard</div>
+          <div class="port-desc">Interactive Excel dashboard with pivot tables, dynamic charts, and KPI tracking formulas.</div>
+          <div class="port-tags">
+            <span class="tag">MS Excel</span>
+            <span class="tag violet">VBA Macros</span>
+          </div>
+          <div class="port-client">SME – RetailPlus Ltd.</div>
+        </div>
+      </div>
+
+      <!-- MS Word -->
+      <div class="port-card reveal d2" data-cat="word">
+        <div class="port-preview doc">
+          📝
+          <div class="port-cat-badge" style="color:#4fc3f7">📝 Word</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Professional Resume Template</div>
+          <div class="port-desc">ATS-friendly resume design with custom styling, icons, and tailored layout for multiple industries.</div>
+          <div class="port-tags">
+            <span class="tag">MS Word</span>
+            <span class="tag pink">Resume</span>
+          </div>
+          <div class="port-client">50+ Clients Delivered</div>
+        </div>
+      </div>
+
+      <!-- PowerPoint -->
+      <div class="port-card reveal d3" data-cat="ppt">
+        <div class="port-preview ppt">
+          📑
+          <div class="port-cat-badge" style="color:#ff8c00">📑 PowerPoint</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Investor Pitch Deck</div>
+          <div class="port-desc">Clean, modern pitch deck with animated transitions, infographics, and data visualization slides.</div>
+          <div class="port-tags">
+            <span class="tag">PowerPoint</span>
+            <span class="tag violet">Pitch Deck</span>
+          </div>
+          <div class="port-client">Startup – TechVenture Inc.</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal d4" data-cat="ppt">
+        <div class="port-preview ppt">
+          🖥️
+          <div class="port-cat-badge" style="color:#ff8c00">📑 PowerPoint</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Corporate Training Presentation</div>
+          <div class="port-desc">Branded training deck with custom icons, slide master, and interactive quiz sections.</div>
+          <div class="port-tags">
+            <span class="tag">PowerPoint</span>
+            <span class="tag">Training</span>
+          </div>
+          <div class="port-client">Corporation – GlobalEdu</div>
+        </div>
+      </div>
+
+      <!-- New Projects -->
+      <div class="port-card reveal d1" data-cat="gfx">
+        <div class="port-preview gfx">
+          🖼️
+          <div class="port-cat-badge" style="color:var(--violet)">🖼 Thumbnail</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">YouTube Thumbnail Design</div>
+          <div class="port-desc">Eye-catching thumbnails that boost click-through rates with bold typography and engaging visuals.</div>
+          <div class="port-tags">
+            <span class="tag violet">Thumbnail</span>
+            <span class="tag">Sample Project</span>
+          </div>
+          <div class="port-client">Sample Project</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal d2" data-cat="video">
+        <div class="port-preview vid">
+          ✂️
+          <div class="port-cat-badge" style="color:var(--cyan)">🎬 Video Edit</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Short Form Video Edit</div>
+          <div class="port-desc">Fast-paced editing for TikTok/Reels with trending effects, text overlays, and viral hooks.</div>
+          <div class="port-tags">
+            <span class="tag">CapCut</span>
+            <span class="tag violet">Shorts</span>
+            <span class="tag">Sample Project</span>
+          </div>
+          <div class="port-client">Sample Project</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal d3" data-cat="excel">
+        <div class="port-preview xls">
+          📊
+          <div class="port-cat-badge" style="color:#00ff88">📊 Excel</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Excel Data Dashboard</div>
+          <div class="port-desc">Interactive dashboards with charts, pivot tables, and automated calculations for data analysis.</div>
+          <div class="port-tags">
+            <span class="tag">MS Excel</span>
+            <span class="tag violet">Dashboard</span>
+            <span class="tag">Sample Project</span>
+          </div>
+          <div class="port-client">Sample Project</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal d4" data-cat="word">
+        <div class="port-preview doc">
+          📝
+          <div class="port-cat-badge" style="color:#4fc3f7">📝 Word</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Document Design</div>
+          <div class="port-desc">Professional document formatting, styling, and layout design for reports and presentations.</div>
+          <div class="port-tags">
+            <span class="tag">MS Word</span>
+            <span class="tag pink">Design</span>
+            <span class="tag">Sample Project</span>
+          </div>
+          <div class="port-client">Sample Project</div>
+        </div>
+      </div>
+
+      <div class="port-card reveal d5" data-cat="ppt">
+        <div class="port-preview ppt">
+          📊
+          <div class="port-cat-badge" style="color:#ff8c00">📑 PowerPoint</div>
+        </div>
+        <div class="port-info">
+          <div class="port-title">Presentation Slides</div>
+          <div class="port-desc">Engaging slide decks with animations, infographics, and professional layouts for business presentations.</div>
+          <div class="port-tags">
+            <span class="tag">PowerPoint</span>
+            <span class="tag violet">Slides</span>
+            <span class="tag">Sample Project</span>
+          </div>
+          <div class="port-client">Sample Project</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="portfolio-cta reveal">
+      <p>Like what you see? Let's create something amazing together!</p>
+      <a href="#contact" class="btn btn-primary">
+        💼 Hire Me
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SERVICES ==================== -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="section-title reveal">Services</div>
+    <div class="glow-line reveal"></div>
+    <p class="section-sub reveal">サービス — <span>What I Offer</span></p>
+
+    <div class="services-grid">
+      <div class="service-card c1 reveal d1">
+        <div class="service-icon">🎬</div>
+        <div class="service-info">
+          <div class="service-title">YouTube Video Editing</div>
+          <div class="service-desc">Transform your raw footage into engaging videos that keep viewers watching and boost your channel growth.</div>
+          <ul class="service-features">
+            <li>Professional cuts and pacing</li>
+            <li>Custom intros and outros</li>
+            <li>Color grading and effects</li>
+            <li>Subtitles and captions</li>
+          </ul>
+          <div class="service-price">$10–$50</div>
+        </div>
+      </div>
+
+      <div class="service-card c2 reveal d2">
+        <div class="service-icon">🖼️</div>
+        <div class="service-info">
+          <div class="service-title">Thumbnail Design</div>
+          <div class="service-desc">Create clickable thumbnails that increase your click-through rate and attract more YouTube views.</div>
+          <ul class="service-features">
+            <li>High CTR thumbnail packs</li>
+            <li>Custom typography and graphics</li>
+            <li>Brand-consistent design</li>
+            <li>Multiple concepts per video</li>
+          </ul>
+          <div class="service-price">Starting at $5/thumbnail</div>
+        </div>
+      </div>
+
+      <div class="service-card c3 reveal d3">
+        <div class="service-icon">💼</div>
+        <div class="service-info">
+          <div class="service-title">Branding (Logo + Banner)</div>
+          <div class="service-desc">Build a professional brand identity that makes your channel stand out and look like a million-dollar operation.</div>
+          <ul class="service-features">
+            <li>Custom logo design</li>
+            <li>YouTube banner creation</li>
+            <li>Brand color palette</li>
+            <li>Social media kit</li>
+          </ul>
+          <div class="service-price">Starting at $25/package</div>
+        </div>
+      </div>
+
+      <div class="service-card c4 reveal d4">
+        <div class="service-icon">📄</div>
+        <div class="service-info">
+          <div class="service-title">Document Services</div>
+          <div class="service-desc">Professional Excel dashboards, Word documents, and PowerPoint presentations that impress clients and colleagues.</div>
+          <ul class="service-features">
+            <li>Excel dashboards & automation</li>
+            <li>Word reports & resumes</li>
+            <li>PowerPoint presentations</li>
+            <li>Data visualization</li>
+          </ul>
+          <div class="service-price">Starting at $8/task</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="services-cta reveal">
+      <p>Ready to take your project to the next level? Let's work together!</p>
+      <div class="cta-buttons">
+        <a href="#contact" class="btn btn-primary">
+          💼 Hire Me
+        </a>
+        <a href="https://www.freelancer.com/u/IshraKun" target="_blank" class="btn btn-outline">
+          Freelancer.com →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TRUST ==================== -->
+<section id="trust" class="section">
+  <div class="container">
+    <div class="section-title reveal">Why Choose Me?</div>
+    <div class="glow-line reveal"></div>
+    <p class="section-sub reveal">信頼 — <span>Why Clients Trust Me</span></p>
+
+    <div class="trust-grid">
+      <div class="trust-card reveal d1">
+        <div class="trust-icon">⚡</div>
+        <div class="trust-info">
+          <div class="trust-title">Fast Delivery</div>
+          <div class="trust-desc">Quick turnaround times without compromising quality. Most projects delivered within 24-48 hours.</div>
+        </div>
+      </div>
+
+      <div class="trust-card reveal d2">
+        <div class="trust-icon">🎯</div>
+        <div class="trust-info">
+          <div class="trust-title">YouTube Focused</div>
+          <div class="trust-desc">Specialized in YouTube content creation and optimization. I know what works on the platform.</div>
+        </div>
+      </div>
+
+      <div class="trust-card reveal d3">
+        <div class="trust-icon">💡</div>
+        <div class="trust-info">
+          <div class="trust-title">Creative Design</div>
+          <div class="trust-desc">Unique, eye-catching designs that stand out and drive engagement across all your content.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SOCIAL LINKS ==================== -->
+<section id="social" class="section">
+  <div class="container">
+    <div class="section-title reveal">Find Me Online</div>
+    <div class="glow-line reveal"></div>
+    <p class="section-sub reveal">ソーシャル — <span>Connect & Follow</span></p>
+
+    <div class="social-grid">
+      <a href="https://www.youtube.com/@ishrakunstutorial" target="_blank" class="social-card syt reveal d1">
+        <div class="social-icon-wrap">▶️</div>
+        <div class="social-name">YouTube</div>
+        <div class="social-handle">@ishrakunstutorial</div>
+      </a>
+
+      <a href="https://facebook.com/IshraKun" target="_blank" class="social-card sfb reveal d2">
+        <div class="social-icon-wrap">📘</div>
+        <div class="social-name">Facebook</div>
+        <div class="social-handle">Ishra Kun</div>
+      </a>
+
+      <a href="https://instagram.com/IshraKun" target="_blank" class="social-card sig reveal d3">
+        <div class="social-icon-wrap">📸</div>
+        <div class="social-name">Instagram</div>
+        <div class="social-handle">@IshraKun</div>
+      </a>
+
+      <a href="https://pinterest.com/IshraKun" target="_blank" class="social-card spt reveal d4">
+        <div class="social-icon-wrap">📌</div>
+        <div class="social-name">Pinterest</div>
+        <div class="social-handle">@IshraKun</div>
+      </a>
+
+      <a href="https://www.freelancer.com/u/IshraKun" target="_blank" class="social-card sfl reveal d5">
+        <div class="social-icon-wrap">💼</div>
+        <div class="social-name">Freelancer</div>
+        <div class="social-handle">IshraKun</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="section-title reveal">Contact Me</div>
+    <div class="glow-line reveal"></div>
+    <p class="section-sub reveal">コンタクト — <span>Let's Work Together</span></p>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <h3>Work With Me</h3>
+        <p>
+          Whether you need video editing, graphic design, a YouTube strategy, or document work — I'm here to help. Reach out and let's create something amazing together.
+        </p>
+
+        <!-- CUSTOMIZE: Replace with your actual email and contact info -->
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val">ishrakun@email.com</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">💼</div>
+          <div>
+            <div class="contact-item-label">Freelancer.com</div>
+            <div class="contact-item-val">freelancer.com/u/IshraKun</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">⏱️</div>
+          <div>
+            <div class="contact-item-label">Response Time</div>
+            <div class="contact-item-val">Within 24 hours</div>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-item-icon">🌏</div>
+          <div>
+            <div class="contact-item-label">Availability</div>
+            <div class="contact-item-val">Worldwide • Remote</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="contact-form reveal-right">
+        <h3>✉ Send a Message</h3>
+        <form action="https://formspree.io/f/YOUR_ID" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" name="name" placeholder="e.g. Alex Khan" required />
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" name="email" placeholder="you@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Service Needed</label>
+            <select name="service">
+              <option value="">Select a service…</option>
+              <option>YouTube Video Editing</option>
+              <option>Thumbnail Design</option>
+              <option>Branding (Logo + Banner)</option>
+              <option>Document Services</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message *</label>
+            <textarea name="message" placeholder="Tell me about your project or question…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+            🚀 Send Message
+          </button>
+        </form>
+        <div class="form-success" id="form-success">
+          ✅ Message sent! I'll get back to you within 24 hours.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== HIRE ME ==================== -->
+<section id="hire" class="section">
+  <div class="container">
+    <div class="section-title reveal">🚀 Work With Me</div>
+    <div class="glow-line reveal"></div>
+    <p class="section-sub reveal">Available for freelance projects worldwide</p>
+
+    <div class="hire-cta reveal">
+      <a href="https://www.freelancer.com/" target="_blank" class="btn btn-primary">
+        Hire Me on Freelancer
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-deco">イ</div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo" style="margin-bottom:16px;display:inline-flex">
+          <div class="logo-icon">IK</div>
+          <div class="logo-text">
+            Ishra Kun
+            <span>TUTORIALS</span>
+          </div>
+        </a>
+        <p>YouTube creator, freelancer, and digital artist helping creators and businesses grow with video editing, AI tools, and graphic design tutorials.</p>
+        <div class="footer-socials">
+          <a href="https://www.youtube.com/@ishrakunstutorial" target="_blank" class="fsocial" title="YouTube">▶</a>
+          <a href="https://facebook.com/IshraKun" target="_blank" class="fsocial" title="Facebook">f</a>
+          <a href="https://instagram.com/IshraKun" target="_blank" class="fsocial" title="Instagram">◉</a>
+          <a href="https://pinterest.com/IshraKun" target="_blank" class="fsocial" title="Pinterest">P</a>
+          <a href="https://www.freelancer.com/u/IshraKun" target="_blank" class="fsocial" title="Freelancer">💼</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#youtube">YouTube</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Video Editing</a></li>
+          <li><a href="#services">Thumbnail Design</a></li>
+          <li><a href="#services">Logo & Branding</a></li>
+          <li><a href="#services">MS Office Work</a></li>
+          <li><a href="#contact">Hire Me</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul class="footer-links">
+          <li><a href="#courses">Free Tutorials</a></li>
+          <li><a href="#courses">Paid Courses</a></li>
+          <li><a href="#contact">Custom Project</a></li>
+          <li><a href="https://www.freelancer.com/u/IshraKun" target="_blank">Freelancer Profile</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 <span>Ishra Kun's Tutorials</span>. All rights reserved.</p>
+      <p>Made with ❤️ &amp; <span>anime energy</span> 🎌</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll to Top -->
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+// ===================== BACKGROUND PARTICLES =====================
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+
+function resize() {
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function createParticle() {
+  return {
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 1.5 + 0.3,
+    vx: (Math.random() - 0.5) * 0.3,
+    vy: -Math.random() * 0.5 - 0.1,
+    alpha: Math.random() * 0.6 + 0.1,
+    color: Math.random() > 0.5 ? '0,245,255' : '155,89,255',
+    life: Math.random() * 200 + 100,
+    maxLife: 0,
+  };
+}
+
+for (let i = 0; i < 80; i++) { const p = createParticle(); p.maxLife = p.life; particles.push(p); }
+
+function drawParticles() {
+  ctx.clearRect(0, 0, W, H);
+  // Subtle radial bg gradient
+  const g = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, W*0.8);
+  g.addColorStop(0, 'rgba(10,5,40,0)');
+  g.addColorStop(1, 'rgba(5,5,16,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  particles.forEach((p, i) => {
+    p.x += p.vx; p.y += p.vy; p.life--;
+    const ratio = p.life / p.maxLife;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${p.color},${p.alpha * ratio})`;
+    ctx.fill();
+    if (p.life <= 0) particles[i] = createParticle();
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ===================== NAVBAR =====================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+  document.getElementById('scroll-top').classList.toggle('visible', window.scrollY > 400);
+  updateActiveNav();
+});
+
+// Active nav link
+function updateActiveNav() {
+  const sections = document.querySelectorAll('section[id]');
+  const scrollY = window.scrollY + 120;
+  sections.forEach(sec => {
+    const top = sec.offsetTop;
+    const bottom = top + sec.offsetHeight;
+    const link = document.querySelector(`.nav-links a[href="#${sec.id}"]`);
+    if (link) link.classList.toggle('active', scrollY >= top && scrollY < bottom);
+  });
+}
+
+// ===================== MOBILE MENU =====================
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const mobileClose = document.getElementById('mobile-close');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+mobileClose.addEventListener('click', () => {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+});
+document.querySelectorAll('.mob-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// ===================== REVEAL ON SCROLL =====================
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => observer.observe(el));
+
+// ===================== PORTFOLIO FILTER =====================
+function filterPortfolio(cat, btn) {
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.port-card').forEach(card => {
+    const show = cat === 'all' || card.dataset.cat === cat;
+    card.style.display = show ? 'block' : 'none';
+    card.style.animation = show ? 'fadeIn 0.4s ease' : '';
+  });
+}
+
+// ===================== CONTACT FORM =====================
+function submitForm() {
+  const name = document.getElementById('f-name').value.trim();
+  const email = document.getElementById('f-email').value.trim();
+  const msg = document.getElementById('f-msg').value.trim();
+
+  if (!name || !email || !msg) {
+    alert('Please fill in Name, Email, and Message fields.');
+    return;
+  }
+  // CUSTOMIZE: Integrate with your preferred form backend (Formspree, EmailJS, etc.)
+  document.getElementById('form-success').style.display = 'block';
+  document.getElementById('f-name').value = '';
+  document.getElementById('f-email').value = '';
+  document.getElementById('f-msg').value = '';
+  setTimeout(() => { document.getElementById('form-success').style.display = 'none'; }, 5000);
+}
+
+// ===================== LIVE YOUTUBE VIDEOS AUTO-FETCH =====================
+(async function loadLiveVideos() {
+  const cfg = document.getElementById('live-videos-config');
+  const grid = document.getElementById('live-videos-grid');
+  const statusEl = document.getElementById('live-videos-status');
+  if (!cfg || !grid) return;
+
+  const CHANNEL_ID = cfg.dataset.channelId || '';
+  const API_KEY = cfg.dataset.apiKey || '';
+  const MAX = parseInt(cfg.dataset.maxResults) || 6;
+
+  // No API key — show YouTube channel embed fallback
+  if (!API_KEY || API_KEY === '') {
+    grid.innerHTML = '';
+    statusEl.textContent = '⟳ Loading latest videos from YouTube…';
+
+    // Use YouTube RSS feed (no API key needed) via a proxy-friendly approach
+    // Fall back to showing real YouTube channel embed thumbnails
+    try {
+      // Use noembed / YouTube oEmbed to get channel page embed
+      const rssFallback = await fetch(
+        `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`
+      ).catch(() => null);
+
+      if (rssFallback && rssFallback.ok) {
+        const text = await rssFallback.text();
+        const parser = new DOMParser();
+        const xml = parser.parseFromString(text, 'application/xml');
+        const entries = Array.from(xml.querySelectorAll('entry')).slice(0, MAX);
+
+        if (entries.length > 0) {
+          grid.innerHTML = '';
+          statusEl.textContent = `✓ ${entries.length} videos loaded`;
+          setTimeout(() => statusEl.textContent = '', 3000);
+
+          function timeAgo(dateStr) {
+            const diff = Date.now() - new Date(dateStr).getTime();
+            const d = Math.floor(diff / 86400000);
+            if (d === 0) return 'Today';
+            if (d === 1) return '1 day ago';
+            if (d < 7) return `${d} days ago`;
+            if (d < 30) return `${Math.floor(d/7)} week${Math.floor(d/7)>1?'s':''} ago`;
+            if (d < 365) return `${Math.floor(d/30)} month${Math.floor(d/30)>1?'s':''} ago`;
+            return `${Math.floor(d/365)} year${Math.floor(d/365)>1?'s':''} ago`;
+          }
+
+          entries.forEach((entry, i) => {
+            const videoId = entry.querySelector('videoId')?.textContent || 
+                            entry.querySelector('id')?.textContent?.split(':').pop() || '';
+            const title = entry.querySelector('title')?.textContent || 'Video';
+            const published = entry.querySelector('published')?.textContent || '';
+            const thumb = `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+            const url = `https://www.youtube.com/watch?v=${videoId}`;
+            const delay = i * 0.08;
+
+            const card = document.createElement('a');
+            card.href = url;
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+            card.className = 'video-card reveal';
+            card.style.textDecoration = 'none';
+            card.style.display = 'block';
+            card.style.transitionDelay = delay + 's';
+            card.innerHTML = `
+              <div class="video-thumb">
+                <img src="${thumb}" alt="${title.replace(/"/g,'&quot;')}" loading="lazy"
+                  style="width:100%;height:100%;object-fit:cover;display:block;" />
+                <div class="video-play-btn"><div class="play-circle">▶</div></div>
+              </div>
+              <div class="video-info">
+                <h4 style="color:#fff;font-size:0.88rem;line-height:1.45;margin-bottom:8px;">${title}</h4>
+                <div class="video-meta">
+                  <span class="video-date">${timeAgo(published)}</span>
+                </div>
+              </div>
+            `;
+            grid.appendChild(card);
+            setTimeout(() => card.classList.add('visible'), 100 + i * 80);
+          });
+          return;
+        }
+      }
+    } catch(e) { /* RSS failed, use embed fallback */ }
+
+    // Final fallback: show channel page in an iframe tile + static cards
+    grid.innerHTML = `
+      <div class="video-card reveal" style="grid-column:1/-1;">
+        <div style="padding:24px;text-align:center;">
+          <div style="font-size:2rem;margin-bottom:12px;">📺</div>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:16px;">
+            Add your free YouTube Data API v3 key to the <code style="color:var(--cyan);background:rgba(0,245,255,0.08);padding:1px 6px;border-radius:4px;">data-api-key</code> attribute in <code style="color:var(--cyan);background:rgba(0,245,255,0.08);padding:1px 6px;border-radius:4px;">#live-videos-config</code> to auto-load your latest videos here.
+          </p>
+          <a href="https://www.youtube.com/channel/UCkMwez56xwnT1qByZgQEiWw" target="_blank" class="btn btn-primary">
+            ▶ Watch Videos on YouTube →
+          </a>
+        </div>
+      </div>
+    `;
+    statusEl.textContent = '';
+    return;
+  }
+
+  // Has API key — fetch from YouTube Data API
+  statusEl.textContent = '⟳ Loading latest videos…';
+  try {
+    const chanRes = await fetch(
+      `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${CHANNEL_ID}&key=${API_KEY}`
+    );
+    const chanData = await chanRes.json();
+    if (!chanData.items?.length) throw new Error('Channel not found');
+    const uploadsId = chanData.items[0].contentDetails.relatedPlaylists.uploads;
+
+    const playRes = await fetch(
+      `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${uploadsId}&maxResults=${MAX}&key=${API_KEY}`
+    );
+    const playData = await playRes.json();
+    if (!playData.items?.length) throw new Error('No videos found');
+
+    // Get view counts
+    const videoIds = playData.items.map(i => i.snippet.resourceId.videoId).join(',');
+    const detRes = await fetch(
+      `https://www.googleapis.com/youtube/v3/videos?part=statistics,contentDetails&id=${videoIds}&key=${API_KEY}`
+    );
+    const detData = await detRes.json();
+    const statsMap = {};
+    detData.items?.forEach(v => { statsMap[v.id] = v.statistics; });
+
+    function formatViews(n) {
+      n = parseInt(n||0);
+      if (n >= 1000000) return (n/1000000).toFixed(1)+'M';
+      if (n >= 1000) return (n/1000).toFixed(1)+'K';
+      return n.toString();
+    }
+    function timeAgo(dateStr) {
+      const diff = Date.now() - new Date(dateStr).getTime();
+      const d = Math.floor(diff / 86400000);
+      if (d === 0) return 'Today';
+      if (d === 1) return '1 day ago';
+      if (d < 7) return `${d} days ago`;
+      if (d < 30) return `${Math.floor(d/7)} week${Math.floor(d/7)>1?'s':''} ago`;
+      if (d < 365) return `${Math.floor(d/30)} month${Math.floor(d/30)>1?'s':''} ago`;
+      return `${Math.floor(d/365)} year${Math.floor(d/365)>1?'s':''} ago`;
+    }
+
+    // Filter out Shorts (we show only regular videos here)
+    grid.innerHTML = '';
+    const items = playData.items.slice(0, MAX);
+    items.forEach((item, i) => {
+      const vid = item.snippet.resourceId.videoId;
+      const title = item.snippet.title;
+      const thumb = item.snippet.thumbnails?.high?.url || item.snippet.thumbnails?.medium?.url || '';
+      const published = item.snippet.publishedAt;
+      const views = formatViews(statsMap[vid]?.viewCount);
+      const url = `https://www.youtube.com/watch?v=${vid}`;
+
+      const card = document.createElement('a');
+      card.href = url;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.className = 'video-card reveal';
+      card.style.textDecoration = 'none';
+      card.style.display = 'block';
+      card.style.transitionDelay = (i * 0.08) + 's';
+      card.innerHTML = `
+        <div class="video-thumb">
+          <img src="${thumb}" alt="${title.replace(/"/g,'&quot;')}" loading="lazy"
+            style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <div class="video-play-btn"><div class="play-circle">▶</div></div>
+        </div>
+        <div class="video-info">
+          <h4 style="color:#fff;font-size:0.88rem;line-height:1.45;margin-bottom:8px;">${title}</h4>
+          <div class="video-meta">
+            <span class="video-views">${views} views</span>
+            <span class="video-date">${timeAgo(published)}</span>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+      setTimeout(() => card.classList.add('visible'), 100 + i * 80);
+    });
+
+    statusEl.textContent = `✓ ${items.length} latest videos loaded`;
+    setTimeout(() => statusEl.textContent = '', 3000);
+
+  } catch(err) {
+    console.error('Live videos fetch error:', err);
+    statusEl.textContent = '';
+    grid.innerHTML = `<div class="video-card" style="grid-column:1/-1;padding:24px;text-align:center;"><p style="color:#ff6b6b;">Failed to load videos: ${err.message}</p></div>`;
+  }
+})();
+
+
+(async function loadShorts() {
+  const cfg = document.getElementById('shorts-config');
+  const grid = document.getElementById('shorts-grid');
+  const notice = document.getElementById('shorts-notice');
+  const status = document.getElementById('shorts-status');
+  if (!cfg || !grid) return;
+
+  const API_KEY = cfg.dataset.apiKey || '';
+  const CHANNEL_ID = cfg.dataset.channelId || '';
+  const MAX = parseInt(cfg.dataset.maxResults) || 10;
+
+  // Not configured yet — show notice, hide skeletons
+  if (!API_KEY || API_KEY === 'YOUR_YOUTUBE_API_KEY_HERE' ||
+      !CHANNEL_ID || CHANNEL_ID === 'YOUR_CHANNEL_ID_HERE') {
+    grid.innerHTML = '';
+    if (notice) notice.style.display = 'block';
+    return;
+  }
+
+  status.textContent = '⟳ Loading…';
+
+  try {
+    // Step 1: Get uploads playlist ID
+    const chanRes = await fetch(
+      `https://www.googleapis.com/youtube/v3/channels?part=contentDetails&id=${CHANNEL_ID}&key=${API_KEY}`
+    );
+    const chanData = await chanRes.json();
+    if (!chanData.items || chanData.items.length === 0) throw new Error('Channel not found');
+    const uploadsId = chanData.items[0].contentDetails.relatedPlaylists.uploads;
+
+    // Step 2: Fetch latest videos from uploads playlist
+    const playRes = await fetch(
+      `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&playlistId=${uploadsId}&maxResults=50&key=${API_KEY}`
+    );
+    const playData = await playRes.json();
+    if (!playData.items) throw new Error('No videos found');
+
+    // Step 3: Get video details to filter Shorts (duration <= 60s)
+    const videoIds = playData.items.map(i => i.snippet.resourceId.videoId).join(',');
+    const detRes = await fetch(
+      `https://www.googleapis.com/youtube/v3/videos?part=contentDetails,statistics,snippet&id=${videoIds}&key=${API_KEY}`
+    );
+    const detData = await detRes.json();
+
+    // Filter only Shorts: duration <= 60 seconds
+    function parseDuration(iso) {
+      const m = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
+      return (parseInt(m[1]||0)*3600) + (parseInt(m[2]||0)*60) + parseInt(m[3]||0);
+    }
+    function formatViews(n) {
+      n = parseInt(n||0);
+      if (n >= 1000000) return (n/1000000).toFixed(1)+'M';
+      if (n >= 1000) return (n/1000).toFixed(1)+'K';
+      return n.toString();
+    }
+
+    const shorts = detData.items.filter(v => parseDuration(v.contentDetails.duration) <= 60);
+
+    if (shorts.length === 0) {
+      grid.innerHTML = '<p style="color:var(--text-muted);text-align:center;grid-column:1/-1;padding:20px;">No Shorts found on your channel yet.</p>';
+      status.textContent = '';
+      return;
+    }
+
+    // Step 4: Build short cards
+    const limited = shorts.slice(0, MAX);
+    grid.innerHTML = '';
+    limited.forEach((v, i) => {
+      const vid = v.id;
+      const title = v.snippet.title;
+      const thumb = v.snippet.thumbnails?.high?.url || v.snippet.thumbnails?.medium?.url || v.snippet.thumbnails?.default?.url;
+      const views = formatViews(v.statistics?.viewCount);
+      const url = `https://www.youtube.com/shorts/${vid}`;
+
+      const card = document.createElement('a');
+      card.href = url;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.className = 'short-card-live reveal';
+      card.style.transitionDelay = (i * 0.07) + 's';
+      card.innerHTML = `
+        <div class="short-thumb">
+          <img src="${thumb}" alt="${title.replace(/"/g,'&quot;')}" loading="lazy" />
+          <div class="short-label">SHORT</div>
+          <div class="short-views">👁 ${views}</div>
+          <div class="short-overlay"><div class="short-play-btn">▶</div></div>
+        </div>
+        <div class="short-info"><p>${title}</p></div>
+      `;
+      grid.appendChild(card);
+
+      // Trigger reveal animation
+      setTimeout(() => card.classList.add('visible'), 100 + i * 70);
+    });
+
+    status.textContent = `✓ ${limited.length} shorts loaded`;
+    setTimeout(() => status.textContent = '', 3000);
+
+  } catch (err) {
+    console.error('Shorts fetch error:', err);
+    grid.innerHTML = '';
+    status.textContent = '';
+    if (notice) {
+      notice.style.display = 'block';
+      notice.innerHTML = `
+        <div style="font-size:2rem;margin-bottom:10px;">⚠️</div>
+        <p style="color:#ff6b6b;font-family:var(--font-display);font-size:0.85rem;margin-bottom:8px;">Failed to Load Shorts</p>
+        <p style="color:var(--text-muted);font-size:0.83rem;line-height:1.8;">
+          Error: ${err.message}<br>
+          Check that your API Key and Channel ID are correct, and that YouTube Data API v3 is enabled.
+        </p>`;
+    }
+  }
+})();
+
+// Smooth scroll for all anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+// Typing animation for hero subtitle
+const typeTarget = document.querySelector('.hero-subtitle');
+if (typeTarget) {
+  const phrases = ['Learn • Create • Grow', 'AI • Editing • Design', 'YouTube • Freelance • Art'];
+  let pi = 0, ci = 0, deleting = false;
+  function type() {
+    const phrase = phrases[pi];
+    if (!deleting) {
+      typeTarget.textContent = phrase.slice(0, ++ci);
+      if (ci === phrase.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      typeTarget.textContent = phrase.slice(0, --ci);
+      if (ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; }
+    }
+    setTimeout(type, deleting ? 50 : 100);
+  }
+  setTimeout(type, 1000);
+}
+</script>
+
+</body>
+</html>
